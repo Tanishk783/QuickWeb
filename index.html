@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuickWeb</title>
+  <style>
+    :root {
+      --glass: rgba(255,255,255,0.08);
+      --glass-2: rgba(255,255,255,0.06);
+      --accent: rgba(255,255,255,0.18);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+    }
+    body {
+      background: linear-gradient(135deg, #536DFE 0%, #9C27B0 50%, #7C4DFF 100%);
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero {
+      width: 100%;
+      padding: 48px 20px 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-inner { max-width: 980px; text-align: center; }
+    .logo { font-size: 28px; margin: 0; letter-spacing: 1px; }
+    .subtitle { margin: 6px 0 0; color: rgba(255,255,255,0.9); }
+    .container {
+      width: 100%;
+      max-width: 980px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: -30px;
+    }
+    .card {
+      backdrop-filter: blur(6px);
+      background: var(--glass);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--accent);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    }
+    .intro h2 { margin: 0 0 8px; }
+    .contact h2 { margin-top: 0; }
+    .prices { display: flex; gap: 12px; margin-top: 12px; }
+    .price { flex: 1; background: var(--glass-2); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); }
+    .amount { font-size: 18px; margin: 6px 0 0; }
+    .btn {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    .footer { width: 100%; text-align: center; padding: 18px 0; color: rgba(255,255,255,0.85); }
+    @media (min-width: 720px) {
+      .container { grid-template-columns: 1fr 360px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1 class="logo">QuickWeb</h1>
+      <p class="subtitle">Fast. Affordable. Made by Tanishk.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card intro">
+      <h2>Website inquiry :</h2>
+      <p>What it does: it promotes your bussiness and enhances quality
+      To place orders: contact and describe your idea in whatsapp and your website wil be delivered within a few days!</p>
+    </section>
+
+    <section class="card contact" id="contact">
+      <h2>Contact</h2>
+      <p><strong>Phone:</strong> <a href="tel:+919986211712">9986211712</a></p>
+      <p><strong>Inquiry timings:</strong> 5 - 7</p>
+
+      <div class="prices">
+        <div class="price">
+          <h3>Basic website</h3>
+          <p class="amount">10 Rs</p>
+        </div>
+        <div class="price">
+          <h3>Functional website</h3>
+          <p class="amount">25 Rs</p>
+        </div>
+      </div>
+
+      <button id="orderBtn" class="btn">Place Order</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with ♥ by Tanishk</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const orderBtn = document.getElementById('orderBtn');
+      orderBtn.addEventListener('click', () => {
+        const choice = confirm('Would you like to place an order through WhatsApp?');
+        if (choice) {
+          alert('Redirecting to WhatsApp...');
+          window.location.href = 'https://wa.me/919986211712?text=Hi%20Tanishk!%20I%20want%20to%20order%20a%20website%20from%20QuickWeb.';
+        } else {
+          alert('No worries! You can message us later on WhatsApp: 9986211712');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
